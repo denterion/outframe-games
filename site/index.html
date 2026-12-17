@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUTFRAME Games — бесплатные игры для Windows</title>
+<meta name="description" content="Скачай Arthas через миры и Pulse Shift для Windows. Игры OUTFRAME Games без регистрации.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4l9-1.3V11H1zm11-1.6L23 1v10H12zM1 13h9v8.3L1 20zm11 0h11v10l-11-1.4z"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11zM2 6.5 12 12l10-5.5M12 12v11"/></symbol>
+<symbol id="speed" viewBox="0 0 24 24"><path d="m4 4 8 8-8 8m9-16 8 8-8 8"/></symbol>
+<symbol id="gem" viewBox="0 0 24 24"><path d="M2 9l4-6h12l4 6-10 12zM2 9h20"/></symbol>
+<symbol id="pad" viewBox="0 0 32 24"><path d="M9 3h14q5 0 6 7l2 9q-1 6-8-2H9q-7 8-8 2l2-9q1-7 6-7zM7 10h6m-3-3v6m11-2h.1m3-3h.1"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="M22 3v6h-6M2 21v-6h6M3 9a9.5 9.5 0 0 1 18-1M21 15a9.5 9.5 0 0 1-18 1"/></symbol>
+</svg>
+<header>
+<a class="logo" href="./" aria-label="OUTFRAME Games"><img src="mark.svg" alt=""><span>OUTFRAME<b>Games</b></span></a>
+<nav><a href="#games">Игры</a><a href="https://github.com/denterion/outframe-games/releases">Релизы</a><a href="#about">О студии</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro">
+<small>Independent game studio</small>
+<h1>OUTFRAME<b>Games</b></h1>
+<em>Games beyond the frame.</em>
+<p>Создаём независимые 3D-игры.<br>От мрачных миров до неоновых трасс.<br>Скачивай и играй бесплатно.</p>
+</div>
+<div id="featured" aria-live="polite"></div>
+</section>
+<section id="games">
+<h2>Наши игры</h2>
+<div id="cards"></div>
+</section>
+<section id="about" aria-label="О студии">
+<div><svg><use href="#pad"/></svg><p><strong>Бесплатно</strong>Скачивай игры для Windows без оплаты и регистрации.</p></div>
+<div><svg><use href="#cube"/></svg><p><strong>Авторские проекты</strong>В OUTFRAME Games мы пробуем разные жанры и стили.</p></div>
+<div><svg><use href="#loop"/></svg><p><strong>Обновления</strong>Все версии игр доступны в <a href="https://github.com/denterion/outframe-games/releases">релизах на GitHub</a>.</p></div>
+</section>
+</main>
+<footer>© OUTFRAME Games <a href="Godot-LICENSE.txt">Лицензии Godot</a></footer>
+<dialog aria-labelledby="modal-title"><button aria-label="Закрыть" class="close">×</button><div id="content"></div></dialog>
+</body></html>

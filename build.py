@@ -1,0 +1,38 @@
+"""Index the newest published asset of each kind per game."""
+import json
+import re
+import shutil
+import urllib.request
+from pathlib import Path
+
+site = Path("site")
+games = json.loads((site / "games.json").read_text(encoding="utf-8"))
+pages = json.loads(Path("releases.json").read_text(encoding="utf-8-sig"))
+releases = sorted((r for page in pages for r in page if not r["draft"] and not r["prerelease"]),
+                  key=lambda r: r["published_at"], reverse=True)
+for game in games:
+    key = game["id"]
+    assert re.fullmatch(r"[a-zA-Z0-9_-]+", key)
+    files = game["files"] = {}
+    for release in releases:
+        for asset in release["assets"]:
+            match = re.fullmatch(re.escape(key) + r"(?:_[\w.-]+)?\.(exe|zip|mp4|webm)",
+                                 asset["name"], re.I)
+            if not match or asset["state"] != "uploaded":
+                continue
+            ext = match[1].lower()
+            kind = "video" if ext in ("mp4", "webm") else ext
+            if kind in files:
+                continue
+            url = asset["browser_download_url"]
+            if kind == "video":
+                filename = f"{key}.{ext}"
+                with urllib.request.urlopen(url, timeout=120) as src, (site / filename).open("wb") as out:
+                    shutil.copyfileobj(src, out)
+                if (site / filename).stat().st_size != asset["size"]:
+                    raise ValueError(f"Incomplete trailer for {key}")
+                url = filename
+            files[kind] = {"url": url, "size": asset["size"]}
+    if not files.keys() & {"exe", "zip"}:
+        raise ValueError(f"No EXE or ZIP for {key}")
+(site / "catalog.json").write_text(json.dumps(games, ensure_ascii=False), encoding="utf-8")
