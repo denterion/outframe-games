@@ -20,7 +20,7 @@ nav{gap:3vw;height:100%;font-weight:bold;font-size:1.08em}
 nav a:first-child{position:relative}
 nav a:first-child:after{content:"";position:absolute;inset:auto 0 -.8em;height:4px;transform:skew(-22deg);background:var(--lime)}
 .hero{isolation:isolate;position:relative;display:flex;align-items:center;justify-content:space-between;padding: max(86px,6.6vw) var(--edge) 3vw 6vw;min-height:36vw;--art:url(arthas.png)}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ink),transparent 16%),linear-gradient(100deg,var(--ink) 9%,#0c0e10df 23%,transparent 43% 59%,#0c0e10ed 73%,var(--ink) 85%),var(--art) 0% 50% / 71% auto no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ink),transparent 16%),linear-gradient(100deg,var(--ink) 9%,#0c0e10df 23%,transparent 43% 57%,var(--ink) 70%),var(--art) 0% 50% / 75% auto no-repeat}
 .hero:after{right:auto;left:0;bottom:13%;height:13%;width:2.4vw;transform:rotate(180deg)}
 .intro{padding-bottom:1vw}
 small{font-size:.77em;letter-spacing:.18em;text-transform:uppercase;position:relative}
@@ -38,13 +38,13 @@ h2,h3,.card strong,#about strong{font-family:Arial,sans-serif;margin:0;font-weig
 ul{list-style:none;padding:0;margin:1.1em 0}
 li{gap:.85em;margin:.4em 0}
 li svg,#about svg{color:var(--lime)}
-.action,.buttons button{border:1px solid #aaa;border-radius:10px;padding:.74em .9em;justify-content:center;gap:.65em;margin-top:.6em;font-weight:bold}
+.action,.buttons button,.buttons a{border:1px solid #aaa;border-radius:10px;padding:.74em .9em;justify-content:center;gap:.65em;margin-top:.6em;font-weight:bold}
 .action span{margin-left:auto;font-size:.81em;font-weight:400}
 .primary,.get:hover,article:has([aria-pressed=true]) .get{background:var(--lime);color:#080a04;border-color:var(--lime);text-shadow:none}
 .primary:hover,.get:hover{background:#dbff75;color:black}
 .system,.buttons{justify-content:center;gap:1em}
 .system{font-size:.84em;color:var(--grey);margin:.7em 0 .25em}
-.buttons button{font-weight:400;padding:.6em 1em}
+.buttons button,.buttons a{font-weight:400;padding:.6em 1em}
 .buttons .more{border-color:transparent;color:var(--lime);padding-inline:.25em}
 #games,#about{margin:0 var(--edge)}
 #games{position:relative;margin-top:-2.4vw}
@@ -72,8 +72,8 @@ dialog img,video{width:100%;margin:1em 0;border-radius:8px;max-height:62vh}
 dialog img{height:155px;object-fit:cover}
 .close{position:absolute;right:.45em;top:.3em;font-size:2em;width:1.5em}
 .cinema{width:min(94vw,1050px)}
-@media(max-width:1100px){
-.hero:before{background-size:auto,auto,auto 100%;background-position:center,center,120% center}
+@media(max-width:1240px){
+.hero:before{background-size:auto,auto,auto 100%;background-position:center,center,right 28vw center}
 .hero{padding-left:4vw}
 .intro p{font-size:.9em}
 #about{padding:1.2em}

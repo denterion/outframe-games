@@ -34,8 +34,7 @@ function select(game) {
     ${icon('download')} Скачать бесплатно (.${primary(game).toUpperCase()}) <span>${size(game.files[primary(game)])}</span></a>
     <div class="system">${icon('win')} Windows x64 · Без регистрации</div>
     <div class="buttons">${game.files.video ? '<button class="watch">▶ &nbsp; Смотреть видео</button>' : ''}
-    <button class="more">${game.files.zip && game.files.exe ? 'Скачать ZIP' : 'Подробнее'}</button></div>`;
-  featured.querySelector('.more').onclick = () => show(game);
+    ${game.files.zip && game.files.exe ? `<a class="more" href="${game.files.zip.url}">Скачать ZIP</a>` : ''}</div>`;
   if (game.files.video) featured.querySelector('.watch').onclick = () => show(game,true);
   for (const card of document.querySelectorAll('.card')) {
     card.setAttribute('aria-pressed',card.id === game.id);
@@ -51,7 +50,7 @@ async function start() {
     article.style.backgroundImage = `url("${game.image}")`;
     article.innerHTML = `<button class="card" id="${game.id}" aria-label="Показать игру ${game.name}">
         <strong>${game.name}</strong>${game.genre}
-        <span>${icon('win')} ${formats(game).join(' / ').toUpperCase()} · ${size(game.files[primary(game)])}</span>
+        <span>${icon('win')} ${formats(game).map(type => type.toUpperCase() + ' ' + size(game.files[type])).join(' · ')}</span>
       </button><button class="get" aria-label="Скачать ${game.name}">${icon('download')}</button>`;
     article.querySelector('.get').onclick = () => show(game);
     article.querySelector('.card').onclick = () => {
