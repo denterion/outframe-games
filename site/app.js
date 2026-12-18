@@ -23,10 +23,45 @@ function show(game, video = false) {
   dialog.showModal();
 }
 dialog.querySelector('button').onclick = () => dialog.close();
-dialog.onclose = () => content.replaceChildren();
+dialog.onclose = () => {
+  dialog.onkeydown = null;
+  content.replaceChildren();
+};
+
+function gallery(game) {
+  const shots = game.screenshots;
+  let index = 0;
+  content.innerHTML = `<h2 id="modal-title">${game.name} · Скриншоты</h2>
+    <img class="shot" alt="">
+    <div class="pager">
+      <button aria-label="Предыдущий скриншот">←</button>
+      <span aria-live="polite"></span>
+      <button aria-label="Следующий скриншот">→</button>
+    </div>`;
+  const image = content.querySelector('.shot');
+  function move(step) {
+    index = (index + step + shots.length) % shots.length;
+    const [url, caption] = shots[index];
+    image.src = url;
+    image.alt = caption;
+    content.querySelector('.pager span').textContent = `${index + 1} / ${shots.length} · ${caption}`;
+  }
+  const [prev,next] = content.querySelectorAll('button');
+  prev.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  dialog.onkeydown = event => {
+    if (event.key === 'ArrowLeft') move(-1);
+    if (event.key === 'ArrowRight') move(1);
+  };
+  move(0);
+  dialog.classList.add('cinema');
+  dialog.showModal();
+}
 
 function select(game) {
-  document.querySelector('.hero').style.setProperty('--art', `url("${game.image}")`);
+  const hero = document.querySelector('.hero');
+  hero.style.setProperty('--art', `url("${game.image}")`);
+  hero.classList.toggle('pulse', game.id === 'PulseShift');
   featured.innerHTML = `<span class="label">В центре внимания</span>
     <h2>${game.title}</h2><strong>${game.subtitle}</strong><p>${game.description}</p>
     <ul>${game.features.map((f,i)=>`<li>${icon(['cube','speed','gem'][i])}${f}</li>`).join('')}</ul>
@@ -34,8 +69,10 @@ function select(game) {
     ${icon('download')} Скачать бесплатно (.${primary(game).toUpperCase()}) <span>${size(game.files[primary(game)])}</span></a>
     <div class="system">${icon('win')} Windows x64 · Без регистрации</div>
     <div class="buttons">${game.files.video ? '<button class="watch">▶ &nbsp; Смотреть видео</button>' : ''}
+    ${game.screenshots?.length ? '<button class="shots">Скриншоты</button>' : ''}
     ${game.files.zip && game.files.exe ? `<a class="more" href="${game.files.zip.url}">Скачать ZIP</a>` : ''}</div>`;
   if (game.files.video) featured.querySelector('.watch').onclick = () => show(game,true);
+  if (game.screenshots?.length) featured.querySelector('.shots').onclick = () => gallery(game);
   for (const card of document.querySelectorAll('.card')) {
     card.setAttribute('aria-pressed',card.id === game.id);
   }

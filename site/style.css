@@ -42,7 +42,7 @@ li svg,#about svg{color:var(--lime)}
 .action span{margin-left:auto;font-size:.81em;font-weight:400}
 .primary,.get:hover,article:has([aria-pressed=true]) .get{background:var(--lime);color:#080a04;border-color:var(--lime);text-shadow:none}
 .primary:hover,.get:hover{background:#dbff75;color:black}
-.system,.buttons{justify-content:center;gap:1em}
+.system,.buttons{justify-content:center;gap:1em;flex-wrap:wrap}
 .system{font-size:.84em;color:var(--grey);margin:.7em 0 .25em}
 .buttons button,.buttons a{font-weight:400;padding:.6em 1em}
 .buttons .more{border-color:transparent;color:var(--lime);padding-inline:.25em}
@@ -67,11 +67,17 @@ article:has([aria-pressed=true]){border-color:var(--lime)}
 footer{padding-block:2em;color:#aaa;font-size:.8em}
 dialog{background:#14171a;border:1px solid #555;border-radius:18px;padding:1.6em;width:min(92vw,510px);color:white}
 dialog::backdrop{background:#000c}
-dialog h2{margin-right:1em}
+dialog h2{margin-right:2em}
 dialog img,video{width:100%;margin:1em 0;border-radius:8px;max-height:62vh}
 dialog img{height:155px;object-fit:cover}
 .close{position:absolute;right:.45em;top:.3em;font-size:2em;width:1.5em}
 .cinema{width:min(94vw,1050px)}
+.shot{height:auto;aspect-ratio:16/9;object-fit:contain;background:#090a0d}
+.pager{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:.6em}
+.pager button{min-width:44px;height:44px;border:1px solid var(--lime);border-radius:8px;font-size:1.4em}
+@media(min-width:901px){
+.hero.pulse:before{background-position:center,center,center;background-size:auto,auto,cover}
+}
 @media(max-width:1240px){
 .hero:before{background-size:auto,auto,auto 100%;background-position:center,center,right 28vw center}
 .hero{padding-left:4vw}
@@ -93,6 +99,8 @@ h1{font-size:7vw;width:fit-content}
 #about div+div:before,.hero:after,small:before{display:none}
 }
 @media(max-width:600px){
+.hero.pulse:before{background-position:center,center,26% center}
+dialog h2{font-size:1.15em}
 .logo{font-size:16px;gap:.3em}
 nav{font-size:12px;gap:2.6vw}
 header{height:60px;background:#0c0e10}
