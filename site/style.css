@@ -8,101 +8,153 @@ a:hover,button:hover{color:var(--lime)}
 :focus-visible{outline:3px solid white;outline-offset:3px}
 svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
 .symbols{position:absolute;width:0;height:0}
-dialog{background:#14171a;border:1px solid #555;border-radius:18px;padding:1.6em;width:min(92vw,510px);color:white}
+dialog{background:#14171a;border:1px solid #555;border-radius:18px;padding:1.6em;width:min(94vw,1050px);color:white}
 dialog::backdrop{background:#000c}
 dialog h2{margin-right:2em}
 dialog img,video{width:100%;margin:1em 0;border-radius:8px;max-height:62vh}
-dialog img{height:155px;object-fit:cover}
+
 .close{position:absolute;right:.45em;top:.3em;font-size:2em;width:1.5em}
-.cinema{width:min(94vw,1050px)}
+
 .shot{height:auto;aspect-ratio:16/9;object-fit:contain;background:#090a0d}
 .pager{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:.6em}
 .pager button{min-width:44px;height:44px;border:1px solid var(--lime);border-radius:8px;font-size:1.4em}
-
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-header,footer,.logo,nav,.actions,.actions button,.system,.action,.heading,#tabs{display:flex;align-items:center}
-header,footer,.heading{justify-content:space-between}
-header{height:clamp(72px,5.6vw,100px);padding:0 var(--edge);background:#0d0e12;border-bottom:1px solid #fff2}
+body{display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+h1,h2,p,dd{margin:0}
+header,footer,.logo,nav,.actions,.action,.watch,.downloads,#download{display:flex;align-items:center}
+header,footer,#download{justify-content:space-between}
+header,footer{padding:0 6vw}
+header{height:clamp(74px,5.8vw,105px);background:#0d0e12;border-bottom:1px solid #fff2}
 .logo{gap:.52em;font:italic 1000 clamp(20px,1.55vw,34px)/.87 'Arial Black',Arial,sans-serif;letter-spacing:-.05em}
 .logo img{width:2em}
 .logo b{display:block;color:var(--lime);font-weight:inherit}
 nav{gap:3vw;font-weight:bold}
-nav a:last-child{border:1px solid #fff4;padding:.55em 1.1em;border-radius:6px}
-#games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#0c0d10}
-.status{grid-column:1/-1;text-align:center;padding:20vh 0}
-.status a,li::marker{color:var(--lime)}
-article{isolation:isolate;position:relative;display:flex;align-items:end;min-height:clamp(545px,42vw,960px);padding:13vw 4vw 2.4vw}
-article:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0c0d10 0%,#0c0d10ed 13%,#0c0c11af 39%,transparent 77%),var(--cover) center top /cover no-repeat}
-article:nth-child(odd):before{right:-2.9vw;clip-path:polygon(0 0,100% 0,89% 100%,0 100%)}
-article:nth-child(even):before{left:-2.9vw;clip-path:polygon(11% 0,100% 0,100% 100%,0 100%)}
-article:nth-child(even):after{content:"";background:linear-gradient(transparent,#fff8 36%,#fff4 76%,transparent);position:absolute;top:0;bottom:0;left:-3vw;width:6vw;clip-path:polygon(98% 0,100% 0,2% 100%,0 100%);pointer-events:none}
-#PulseShift:before{background-position:center,center 100%;background-size:auto,auto 120%}
-#Arthas_Chapter_I:before{background-position:center,94% center}
-.copy{width:100%;text-shadow:0 2px 8px #0009}
-.genre{display:flex;align-items:center;gap:.8em;font-size:.78em;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-.genre:before,.heading h2:before{content:"";display:inline-block;background:var(--lime);width:1.9em;height:4px;transform:skewX(-22deg)}
-h2,h3,p{margin:0}
-article h2{font:italic 1000 5.2vw/1.12 'Arial Black',Arial,sans-serif;letter-spacing:-.065em;text-transform:uppercase;margin:.07em 0}
-#Arthas_Chapter_I h2{font-family:Georgia,serif;font-style:normal;font-weight:700;letter-spacing:-.035em;color:#ffebc8}
-#Arthas_Chapter_I h2 small{font-size:.4em;letter-spacing:.015em;white-space:nowrap}
-strong{font-size:1.09em}
-article p{max-width:29em;min-height:3em;line-height:1.5;color:#dedde3;margin:.55em 0 1.3em}
-.actions{gap:.8em}
-.actions button,.action{gap:.6em;justify-content:center;padding:.88em 1.25em;border-radius:7px;border:1px solid #fffa;background:#0d0d1390;font-weight:700}
-.actions .primary,.action.primary{background:var(--lime);color:#0a0b0c;border-color:transparent}
-.actions .primary:hover,.action.primary:hover{background:#d9ff77}
-.watch svg{width:1em}
-.system{gap:.7em;color:#c5c6cf;font-size:.8em;margin-top:1.25em}
-.system svg{width:1.12em}
-#gallery{padding:2vw var(--edge) 3vw;background:#111217;border-block:1px solid #ffffff15}
-.heading{margin-bottom:1.4em}
-.heading h2{font-size:clamp(25px,2.1vw,46px);letter-spacing:-.04em}
-.heading h2:before{width:.18em;height:.85em;margin:0 .45em 0 .18em}
-#tabs{gap:1.65em;font-weight:700}
-#tabs button{color:#b9b9c3;padding:.6em 0;border-bottom:3px solid transparent}
-#tabs [aria-pressed=true],#tabs button:hover{color:var(--lime);border-color:currentColor}
-#previews{display:grid;gap:1.1vw;grid-template-columns:repeat(5,1fr)}
-#previews img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
-#previews button:hover img{outline:2px solid var(--lime)}
-footer{gap:1.6em;padding:1.8em var(--edge);font-size:.85em;color:#b9bac1}
+nav a{padding:.75em 0;position:relative}
+nav [aria-current]:after{content:"";position:absolute;inset:auto 0 0;height:3px;transform:skew(-22deg);background:var(--lime)}
+footer{gap:1.6em;padding-block:2em;font-size:.85em;color:#b9bac1;border-top:1px solid #fff2}
 footer span{margin-right:auto}
-dialog img:not(.shot){margin-bottom:.5em}
-dialog p{margin-top:1em;font-size:.9em;color:#ccc}
-.action{margin-top:.7em}
-.action span{margin-left:auto;font-size:.85em}
-@media(max-width:1100px){
-article{padding:150px 3vw 2em}
-article p{min-height:4.5em}
-.actions button{padding:.9em}
+p{color:#d6d6dd;line-height:1.58;margin-top:1em}
+.genre{display:flex;align-items:center;gap:.8em;font-size:.77em;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.genre:before,.page-title:before,#shots h2:before{content:"";display:inline-block;background:var(--lime);width:2em;height:4px;transform:skewX(-22deg)}
+h2,.page-title{font-size:clamp(28px,2.55vw,62px);letter-spacing:-.045em;line-height:1.1}
+.page-title{padding:2.5vw 6vw}
+.page-title:before,#shots h2:before{width:.18em;height:.85em;margin:0 .45em 0 .18em}
+.actions,.downloads{gap:.8em;flex-wrap:wrap}
+.actions{margin-top:1.8em}
+.action,.watch{display:inline-flex;gap:.65em;justify-content:center;padding:.88em 1.25em;border-radius:7px;border:1px solid #fffa;background:#0d0d1390;font-weight:700}
+.action:first-of-type{background:var(--lime);color:#0a0b0c;border-color:transparent}
+.action:first-of-type:hover{background:#deff81}
+.watch svg{width:1em}
+.studio,.hero,#games article{display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden}
+.studio{min-height:clamp(515px,41vw,900px);padding:4vw 6vw;background:#0b0d11}
+.scene,.scene div,.hero:before,#games article:before{position:absolute;inset:0;z-index:-1}
+.scene{left:36%;isolation:isolate;overflow:hidden}
+.scene div{background-repeat:no-repeat}
+.scene .neon{right:42%;background:linear-gradient(90deg,#0b0d11,transparent 37%),url(pulse.png) 50% 100% /auto 121%;clip-path:polygon(0 0,100% 0,77% 100%,0 100%)}
+.scene .tower{left:45%;background:url(arthas.png) 86% center /cover;clip-path:polygon(25% 0,100% 0,100% 100%,0 100%)}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0d11aa,transparent 30%),linear-gradient(90deg,#0b0d11,transparent 32%)}
+.intro h1{font:italic 1000 6.05vw/.88 'Arial Black',Arial,sans-serif;letter-spacing:-.07em;margin:.31em 0}
+.intro em{display:block;color:var(--lime)}
+.intro p{max-width:31vw;font-size:1.1em}
+.intro .actions{gap:2em;font-weight:bold}
+.intro .action span{font-size:1.4em;line-height:1}
+#about,.reading{display:grid;grid-template-columns:1fr 1.15fr;gap:7vw;padding:4.5vw 6vw;background:#14151b}
+#about h2,.reading .genre+h2{margin-top:.55em}
+#about h2{font-size:clamp(36px,4.1vw,100px);max-width:11em}
+#about p:first-child{margin:0}
+#about a,.detail{color:var(--lime);border-bottom:1px solid #c2fb2155}
+.detail{display:inline-block;margin-top:1em;font-size:.92em}
+#games{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6vw;margin:0 6vw 3vw}
+#games article{align-items:end;min-height:clamp(510px,40vw,900px);padding:2.5vw;border-radius:16px;border:1px solid #fff2}
+#games article:before,.hero:before{content:"";background:linear-gradient(0deg,#101117 0%,#101117ec 21%,transparent 86%),var(--art) 85% center /cover}
+#games .pulse-shift:before{background-position:center,center bottom;background-size:auto,auto 120%}
+#games h2,.hero h1{font:italic 1000 4vw/1.1 'Arial Black',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.055em;margin:.2em 0}
+#games .arthas h2,.arthas h1{font:700 3.2vw/1.2 Georgia,serif;text-transform:none;color:#ffe9bf;letter-spacing:-.035em}
+#games article p{margin:.65em 0 1.3em;min-height:3.2em;max-width:30em}
+.hero{min-height:clamp(480px,37vw,830px);padding:4vw 6vw}
+.hero:before{background:linear-gradient(90deg,#090a0d 10%,#090a0df7 29%,transparent 74%),var(--art) right center /75% auto no-repeat}
+.pulse-shift .hero:before{background-position:center,right bottom;background-size:auto,auto 125%}
+.hero h1{font-size:5.7vw;margin-top:.4em}
+.arthas h1{font-size:4.7vw}
+.hero p{max-width:min(35vw,29em)}
+.back{font-size:.92em;color:var(--lime)}
+dl{margin-bottom:0}
+dl div{display:grid;grid-template-columns:36% 1fr;padding:.65em 0;border-top:1px solid #fff2;color:var(--grey)}
+kbd{font:inherit;font-weight:bold;color:white}
+#shots,#download{padding:3vw 6vw}
+#previews{display:grid;gap:1vw;grid-template-columns:repeat(5,1fr);margin-top:1.6em}
+#previews img,#releases img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+#previews button:hover img{outline:2px solid var(--lime)}
+#download{background:#16181e;gap:2em}
+#download p,#releases p{margin-top:.5em}
+#releases{padding:0 6vw 4vw}
+#releases article{display:grid;grid-template-columns:24% 1fr auto;align-items:center;gap:2.6vw;padding:2vw 0;border-block-start:1px solid #fff2}
+#releases h2{margin-top:.3em}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ @keyframes enter{from{opacity:0;transform:translateY(18px)}}
+ @keyframes reveal{from{opacity:0;transform:translateX(6%)}}
+ @keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+ .intro,.hero>div,#games article,#releases article,dialog[open]{animation:enter .5s ease-out backwards}
+ .scene div{animation:reveal .8s ease-out backwards}
+ .scene .tower,#games article:nth-child(2),#releases article:nth-child(2){animation-delay:.15s}
+ .scene:after{background-image:linear-gradient(110deg,transparent 42%,#fff2 50%,transparent 58%);animation:sweep 1.2s .35s both}
+ .action,.watch,#previews img,.logo img{transition:transform .23s ease}
+ .action:hover,.watch:hover{transform:translateY(-3px)}
+ #games article:before{transition:transform .65s ease}
+ #games article:hover:before,#previews button:hover img{transform:scale(1.045)}
+ .logo:hover img{transform:rotate(-8deg)}
 }
-@media(max-width:840px){
-#games{grid-template-columns:100%}
-#games article:before{inset:0;clip-path:none}
-article:nth-child(even):after{display:none}
-article{min-height:520px;padding:190px 5vw 1.75em;border-bottom:1px solid #fff2}
-article h2{font-size:clamp(40px,10vw,62px)}
-article p{min-height:auto}
-#gallery{padding:1.75em 5vw}
-.heading{align-items:start;gap:.5em;flex-direction:column}
-#previews{grid-template-columns:repeat(2,1fr);gap:10px}
-#previews button:first-child{grid-column:1/-1}
+@media(max-width:1050px){
+ #releases article{grid-template-columns:32% 1fr}
+ #releases article>a{grid-row:span 2}
+ #games article p{min-height:4.8em}
+ .hero:before{background-size:auto,cover}
+ .studio .intro p{max-width:36vw}
+ .scene .tower{background-position:82% center}
+ #about,.reading{gap:4vw}
+}
+@media(max-width:800px){
+ .studio{display:block;padding:0 0 2.5em}
+ .scene{position:relative;left:0;height:clamp(235px,52vw,370px)}
+ .scene .neon{background-image:url(pulse.png);background-position:center bottom;background-size:auto 121%}
+ .scene .tower{background-position:85% center}
+ .scene:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0d11,transparent 42%)}
+ .intro{padding:0 6vw;margin-top:-1.1em}
+ .intro h1{font-size:11.5vw}
+ .studio .intro p,.hero p{max-width:32em}
+ #about,.reading,#games{grid-template-columns:1fr;gap:1.8em}
+ #about,.reading,#download,#shots{padding:2.5em 6vw}
+ #games{margin-bottom:2em}
+ #games article{padding:1.5em;min-height:455px}
+ #games article p{min-height:0}
+ #games h2,.hero h1{font-size:clamp(36px,9vw,60px)}
+ #games .arthas h2,.arthas h1{font-size:clamp(28px,7vw,50px)}
+ .hero{align-items:end;padding-block:200px 2em}
+ .hero:before{background:linear-gradient(0deg,#0b0d11 8%,#0b0d11cf 39%,transparent 84%),var(--art) 82% center /cover}
+ .pulse-shift .hero:before{background-position:center,center bottom}
+ #download{align-items:start;flex-direction:column}
+ #previews{grid-template-columns:repeat(2,1fr);gap:10px}
+ #previews button:first-child{grid-column:1/-1}
+ .page-title{padding-block:1em}
+ #releases article{padding:1.6em 0}
+ .downloads,.hero .actions{font-size:.9em}
 }
 @media(max-width:580px){
-header{height:64px}
-.logo{font-size:16px}
-nav{font-size:12px}
-nav a:last-child{border:0;padding:0}
-.actions{font-size:clamp(12px,3.55vw,15px)}
-.actions button{padding:.95em .8em}
-.system{font-size:11px}
-dialog{padding:1em}
-dialog h2{font-size:1.15em}
-footer{flex-wrap:wrap;font-size:12px;gap:1em}
-footer span{width:100%}
-#Arthas_Chapter_I:before{background-position:center,85% top;background-size:auto,auto 85%}
+ header{height:65px;padding-inline:4vw}
+ .logo{font-size:15px}
+ nav{font-size:12px}
+ .intro p{font-size:1em}
+ .intro .actions{gap:1.2em}
+ .action,.watch{padding:.85em .75em}
+ #releases article{grid-template-columns:1fr;gap:1em}
+ #releases article>a{grid-row:auto}
+ footer{flex-wrap:wrap;font-size:12px;gap:1em}
+ footer span{width:100%}
+ dialog{padding:1em}
+ dialog h2{font-size:1.12em}
 }
-@media(max-width:375px){
-.logo img{display:none}
-.actions button{padding:.95em .65em}
+@media(max-width:365px){
+ .logo img{display:none}
+ .downloads,.hero .actions{font-size:.78em}
 }
-@media(max-width:375px){#Arthas_Chapter_I h2{font-size:10vw}}

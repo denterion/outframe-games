@@ -2,3 +2,5 @@ releases.json
 site/catalog.json
 site/*.mp4
 site/*.webm
+site/*.html
+__pycache__/

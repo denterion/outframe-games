@@ -4,6 +4,7 @@ import re
 import shutil
 import urllib.request
 from pathlib import Path
+from pages import render
 
 site = Path("site")
 games = json.loads((site / "games.json").read_text(encoding="utf-8"))
@@ -25,6 +26,8 @@ for game in games:
             if kind in files:
                 continue
             url = asset["browser_download_url"]
+            if kind != "video" and "release" not in game:
+                game["release"] = release["html_url"]
             if kind == "video":
                 filename = f"{key}.{ext}"
                 with urllib.request.urlopen(url, timeout=120) as src, (site / filename).open("wb") as out:
@@ -36,3 +39,4 @@ for game in games:
     if not files.keys() & {"exe", "zip"}:
         raise ValueError(f"No EXE or ZIP for {key}")
 (site / "catalog.json").write_text(json.dumps(games, ensure_ascii=False), encoding="utf-8")
+render(site, games)
