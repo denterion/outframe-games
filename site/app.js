@@ -1,15 +1,15 @@
 const dialog = document.querySelector('dialog');
 const content = document.querySelector('#content');
-const featured = document.querySelector('#featured');
+const catalog = document.querySelector('#games');
 const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 const size = file => Math.round(file.size / 1e6) + ' МБ';
 const formats = game => ['exe','zip'].filter(type => game.files[type]);
-const primary = game => formats(game)[0];
+
 
 function downloads(game) {
   return formats(game).map(type => {
     const file = game.files[type];
-    return `<a class="action ${type === primary(game) ? 'primary' : ''}" href="${file.url}">
+    return `<a class="action ${type === formats(game)[0] ? 'primary' : ''}" href="${file.url}">
       ${icon('download')} Скачать .${type.toUpperCase()} <span>${size(file)}</span></a>`;
   }).join('');
 }
@@ -18,7 +18,7 @@ function show(game, video = false) {
   content.innerHTML = `<h2 id="modal-title">${game.name}</h2>` + (video
     ? `<video controls autoplay playsinline src="${game.files.video.url}"></video>`
     : `<img src="${game.image}" alt=""><h3>${game.subtitle}</h3>
-       <p>${game.description}</p>${downloads(game)}<p>Windows x64 · Запусти EXE или распакуй ZIP.</p>`);
+       <ul>${game.features.map(feature => `<li>${feature}</li>`).join('')}</ul>${downloads(game)}<p>Windows x64 · Запусти EXE или распакуй ZIP.</p>`);
   dialog.classList.toggle('cinema', video);
   dialog.showModal();
 }
@@ -28,9 +28,9 @@ dialog.onclose = () => {
   content.replaceChildren();
 };
 
-function gallery(game) {
+function gallery(game, index) {
   const shots = game.screenshots;
-  let index = 0;
+
   content.innerHTML = `<h2 id="modal-title">${game.name} · Скриншоты</h2>
     <img class="shot" alt="">
     <div class="pager">
@@ -58,47 +58,64 @@ function gallery(game) {
   dialog.showModal();
 }
 
-function select(game) {
-  const hero = document.querySelector('.hero');
-  hero.style.setProperty('--art', `url("${game.image}")`);
-  hero.classList.toggle('pulse', game.id === 'PulseShift');
-  featured.innerHTML = `<span class="label">В центре внимания</span>
-    <h2>${game.title}</h2><strong>${game.subtitle}</strong><p>${game.description}</p>
-    <ul>${game.features.map((f,i)=>`<li>${icon(['cube','speed','gem'][i])}${f}</li>`).join('')}</ul>
-    <a class="primary action" href="${game.files[primary(game)].url}">
-    ${icon('download')} Скачать бесплатно (.${primary(game).toUpperCase()}) <span>${size(game.files[primary(game)])}</span></a>
-    <div class="system">${icon('win')} Windows x64 · Без регистрации</div>
-    <div class="buttons">${game.files.video ? '<button class="watch">▶ &nbsp; Смотреть видео</button>' : ''}
-    ${game.screenshots?.length ? '<button class="shots">Скриншоты</button>' : ''}
-    ${game.files.zip && game.files.exe ? `<a class="more" href="${game.files.zip.url}">Скачать ZIP</a>` : ''}</div>`;
-  if (game.files.video) featured.querySelector('.watch').onclick = () => show(game,true);
-  if (game.screenshots?.length) featured.querySelector('.shots').onclick = () => gallery(game);
-  for (const card of document.querySelectorAll('.card')) {
-    card.setAttribute('aria-pressed',card.id === game.id);
+function selectGallery(game) {
+  for (const tab of document.querySelectorAll('#tabs button')) {
+    tab.setAttribute('aria-pressed', tab.dataset.game === game.id);
   }
+  const previews = game.screenshots.map(([url, caption], index) => {
+    const button = document.createElement('button');
+    button.innerHTML = `<img src="${url}" alt="${caption}">`;
+    button.onclick = () => gallery(game, index);
+    return button;
+  });
+  document.querySelector('#previews').replaceChildren(...previews);
+}
+
+function panel(game) {
+  const article = document.createElement('article');
+  article.id = game.id;
+  article.style.setProperty('--cover', `url("${game.image}")`);
+  article.innerHTML = `
+    <div class="copy">
+      <span class="genre">${game.genre}</span>
+      <h2>${game.title} <small>${game.name.slice(game.title.length).trim()}</small></h2>
+      <strong>${game.subtitle}</strong>
+      <p>${game.description}</p>
+      <div class="actions">
+        <button class="primary" aria-label="Скачать ${game.name}">${icon('download')}Скачать бесплатно</button>
+        ${game.files.video ? `<button class="watch" aria-label="Смотреть трейлер ${game.name}">${icon('play')}Трейлер</button>` : ''}
+      </div>
+      <div class="system">${icon('win')} Windows x64 <span>·</span> ${formats(game).map(type => type.toUpperCase() + ' ' + size(game.files[type])).join(' · ')}</div>
+    </div>`;
+  article.querySelector('.primary').onclick = () => show(game);
+  if (game.files.video) article.querySelector('.watch').onclick = () => show(game,true);
+  return article;
 }
 
 async function start() {
   const response = await fetch('catalog.json');
   if (!response.ok) throw Error(response.status);
   const games = await response.json();
-  for (const game of games) {
-    const article = document.createElement('article');
-    article.style.backgroundImage = `url("${game.image}")`;
-    article.innerHTML = `<button class="card" id="${game.id}" aria-label="Показать игру ${game.name}">
-        <strong>${game.name}</strong>${game.genre}
-        <span>${icon('win')} ${formats(game).map(type => type.toUpperCase() + ' ' + size(game.files[type])).join(' · ')}</span>
-      </button><button class="get" aria-label="Скачать ${game.name}">${icon('download')}</button>`;
-    article.querySelector('.get').onclick = () => show(game);
-    article.querySelector('.card').onclick = () => {
-      select(game);
-      if (featured.getBoundingClientRect().top < 0) featured.scrollIntoView({block:'center'});
-    };
-    document.querySelector('#cards').append(article);
+  catalog.replaceChildren(...games.map(panel));
+  const galleries = games.filter(game => game.screenshots?.length);
+  for (const game of galleries) {
+    const tab = document.createElement('button');
+    tab.textContent = game.name;
+    tab.dataset.game = game.id;
+    tab.onclick = () => selectGallery(game);
+    document.querySelector('#tabs').append(tab);
   }
-  select(games[0]);
+  if (galleries.length) {
+    const selected = galleries.find(game => '#' + game.id + '-shots' === location.hash);
+    selectGallery(selected || galleries[0]);
+    document.querySelector('#gallery').hidden = false;
+    if (selected) document.querySelector('#gallery').scrollIntoView();
+  }
+  const trailer = games.find(game => location.hash === '#' + game.id + '-trailer');
+  if (trailer?.files.video) show(trailer, true);
+  else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 start().catch(error => {
   console.error(error);
-  featured.innerHTML = 'Не удалось открыть каталог. <a href="https://github.com/denterion/outframe-games/releases">Скачать игры с GitHub</a>';
+  catalog.innerHTML = '<p class="status">Не удалось открыть каталог. <a href="https://github.com/denterion/outframe-games/releases">Скачать игры с GitHub</a></p>';
 });

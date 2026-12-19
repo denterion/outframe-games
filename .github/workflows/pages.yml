@@ -2,8 +2,9 @@ name: Publish games
 on:
   push:
     branches: [main]
-  release:
-    types: [published, edited, deleted]
+  workflow_run:
+    workflows: ["Check game release"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +18,7 @@ concurrency:
 
 jobs:
   publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

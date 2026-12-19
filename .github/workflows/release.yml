@@ -1,0 +1,16 @@
+name: Check game release
+on:
+  release:
+    types: [published, edited, deleted]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # Releases run on tags. Only the subsequent workflow on main deploys Pages.
+      - name: Check published files
+        run: |
+          jq -e '.action == "deleted" or (.release.assets | all(.state == "uploaded" and .size > 0))' "$GITHUB_EVENT_PATH"

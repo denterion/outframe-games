@@ -1,32 +1,53 @@
-# OUTFRAME Games
+[![OUTFRAME Games — Games beyond the frame](site/banner.jpg)](https://denterion.github.io/outframe-games/)
 
-[Сайт](https://denterion.github.io/outframe-games/) · [Новый релиз](https://github.com/denterion/outframe-games/releases/new) · [Состояние публикации](https://github.com/denterion/outframe-games/actions/workflows/pages.yml)
+<p align="center">
+  <strong>Независимые игры для Windows x64</strong><br>
+  <a href="https://denterion.github.io/outframe-games/"><strong>Открыть сайт</strong></a>　·　
+  <a href="https://github.com/denterion/outframe-games/releases">Все релизы</a>　·　
+  <a href="https://github.com/denterion/outframe-games/issues/new">Сообщить об ошибке</a>
+</p>
 
-## Как загрузить сборку или трейлер
+<table>
+<tr>
+<td width="50%" valign="top">
 
-1. Войди в GitHub с правом записи в репозиторий. Открой «Новый релиз», создай уникальный тег, например `games-v2`, выбери main и укажи заголовок.
-2. Перетащи нужные файлы в область вложений. Имена начинаются с идентификатора игры. После него можно добавить подчёркивание и версию. Не добавляй два файла одного формата для одной игры в один релиз.
+[![Pulse Shift — смотреть трейлер](site/pulse-cover.jpg)](https://denterion.github.io/outframe-games/#PulseShift-trailer)
 
-| Игра | Windows | Архив | Видео |
-| --- | --- | --- | --- |
-| Arthas через миры | Arthas_Chapter_I.exe | Arthas_Chapter_I_Windows.zip | Arthas_Chapter_I.mp4 |
-| Pulse Shift | PulseShift.exe | PulseShift.zip | PulseShift.mp4 |
+### Pulse Shift
 
-3. Нажми Publish release без отметки Pre-release. Сборка сайта автоматически берёт последний опубликованный файл каждого типа. Можно добавить только видео (MP4 H.264/AAC или WebM). При обновлении игры загружай EXE и ZIP вместе, иначе второй формат останется старым.
-4. Дождись зелёной отметки Publish games в Actions. После изменения вложений существующего релиза запусти Run workflow вручную, если сборка не стартовала.
+**Ритм-аркада · 5 глав · 50 уровней**
 
-Для новой игры сначала опубликуй файлы с новым идентификатором, затем добавь обложку в site и объект в site/games.json по образцу. Первый объект открывается на главной. Используй латиницу без пробелов для id, уникальные префиксы и проверенный текст без HTML. Видеофайлы копируются на Pages, сборки скачиваются напрямую из Releases. Учитывай общий размер сайта при добавлении видео.
+Прыгай в такт, меняй гравитацию и пролетай над ловушками. Настрой девять форм в мастерской и брось вызов пяти боссам под 49 треков.
 
-## Локальная проверка
+[▶ Трейлер · 15 с](https://denterion.github.io/outframe-games/#PulseShift-trailer) · [Скриншоты](https://denterion.github.io/outframe-games/#PulseShift-shots)
 
-Из корня репозитория в PowerShell с Python 3 и GitHub CLI:
+**[↓ EXE · 310 МБ](https://github.com/denterion/outframe-games/releases/download/pulse-2026-12-18/PulseShift.exe)**　[ZIP · 239 МБ](https://github.com/denterion/outframe-games/releases/download/pulse-2026-12-18/PulseShift.zip)
 
-```powershell
-gh api --paginate --slurp repos/denterion/outframe-games/releases > releases.json
-python build.py
-python -m http.server 8248 --bind 127.0.0.1 --directory site
-```
+</td>
+<td width="50%" valign="top">
 
-Открой http://127.0.0.1:8248/. Сборка скачивает видео. Сгенерированные файлы исключены из Git.
+[![Arthas через миры — смотреть трейлер](site/arthas.png)](https://denterion.github.io/outframe-games/#Arthas_Chapter_I-trailer)
 
-Шрифт Golos Text распространяется по SIL OFL (site/GolosText-OFL.txt). Уведомления движка доступны в site/Godot-LICENSE.txt.
+### Arthas через миры
+
+**Экшен-RPG · Глава I · Последний сигнал**
+
+Сигнальная башня замолчала. Найди путь через разломы, отбей атаки стражей и зажги маяк, чтобы открыть ворота замка.
+
+[▶ Трейлер · 15 с](https://denterion.github.io/outframe-games/#Arthas_Chapter_I-trailer) · [Скриншоты](https://denterion.github.io/outframe-games/#Arthas_Chapter_I-shots)
+
+**[↓ EXE · 120 МБ](https://github.com/denterion/outframe-games/releases/download/games-v1/Arthas_Chapter_I.exe)**　[ZIP · 54 МБ](https://github.com/denterion/outframe-games/releases/download/games-v1/Arthas_Chapter_I_Windows.zip)
+
+</td>
+</tr>
+</table>
+
+### Как начать играть
+
+Скачай **EXE** и запусти игру. Если выбрал **ZIP**, сначала распакуй архив в отдельную папку. Обе игры бесплатны, регистрация и установка редактора Godot не требуются.
+
+### Что внутри репозитория
+
+Здесь находятся сайт студии и каталог игр. Готовые сборки и видео хранятся в [GitHub Releases](https://github.com/denterion/outframe-games/releases).
+
+[Публикация обновлений](PUBLISHING.md) · [Лицензии Godot](site/Godot-LICENSE.txt) · [Шрифт Golos Text](site/GolosText-OFL.txt)
