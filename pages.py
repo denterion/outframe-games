@@ -4,6 +4,7 @@ from pathlib import Path
 from string import Template
 
 LAYOUT = Template(Path("layout.html").read_text(encoding="utf-8"))
+MARK = Path("site/mark.svg").read_text(encoding="utf-8").replace("<svg ", '<svg aria-hidden="true" ')
 MENU = {"index": "Студия", "games": "Игры", "releases": "Релизы"}
 REPO = "https://github.com/denterion/outframe-games"
 
@@ -15,7 +16,7 @@ def page(site, slug, title, body, description, image="banner.jpg"):
         if slug not in MENU and key == "games":
             current = ' aria-current="true"'
         nav.append(f'<a href="{key}.html"{current}>{label}</a>')
-    html = LAYOUT.substitute(title=escape(title), body=body, nav="".join(nav),
+    html = LAYOUT.substitute(mark=MARK, title=escape(title), body=body, nav="".join(nav),
                              description=escape(description), image=image)
     (site / f"{slug}.html").write_text(html, encoding="utf-8")
 
@@ -58,6 +59,9 @@ def card(game):
 
 
 def game_page(g):
+    changes = ""
+    if g.get("changes"):
+        changes = f'<h2>Что нового в {escape(g["version"])}</h2><p class="changes">{escape(g["changes"])}</p>'
     ext = "exe" if "exe" in g["files"] else "zip"
     primary = g["files"][ext]
     archive = ""
@@ -78,7 +82,7 @@ def game_page(g):
     <div class="file-info">Windows x64 · {ext.upper()} · {round(primary["size"]/1e6)} МБ{archive}</div>
     </div></section>
     <div class="reading">
-    <section><span class="genre">Сюжет</span><h2>{g['storyTitle']}</h2>{paragraphs}</section>
+    <section><span class="genre">Сюжет</span><h2>{g['storyTitle']}</h2>{paragraphs}{changes}</section>
     <section><h2>Как играть</h2><p>{g['guide']}</p><dl>{controls}</dl></section>
     </div>{gallery}
     <section id="download"><div><h2>Скачать игру</h2><p>Windows x64 · {g['version']} · Бесплатно</p>
@@ -95,8 +99,13 @@ def release(g):
     {downloads(g)}</article>"""
 
 
-def render(site, games):
+def render(site, games, launcher=None):
     home = Path("studio.html").read_text(encoding="utf-8")
+    link = ""
+    if launcher:
+        url = escape(launcher["browser_download_url"])
+        link = f'<a class="action" href="{url}" download>{icon("download")}Скачать лаунчер</a>'
+    home = home.replace("$launcher", link)
     page(site, "index", "OUTFRAME Games — независимая игровая студия", home,
          "Делаем бесплатные игры для Windows. Узнай о студии и познакомься с Pulse Shift и Arthas через миры.")
     cards = "".join(map(card, games))
@@ -105,7 +114,7 @@ def render(site, games):
          "Сюжет, управление, трейлеры и загрузка игр для Windows.")
     rows = "".join(map(release, games))
     page(site, "releases", "Релизы · OUTFRAME Games",
-         f'<h1 class="page-title">Свежие релизы</h1><div id="releases">{rows}'
+         f'<h1 class="page-title">Свежие релизы</h1><div id="releases">{rows}{link} '
          f'<a class="detail" href="{REPO}/releases">Архив всех версий на GitHub ↗</a></div>',
          "Последние версии игр OUTFRAME Games в EXE и ZIP.")
     for game in games:

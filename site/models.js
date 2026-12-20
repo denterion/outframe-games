@@ -29,7 +29,9 @@ function texture(canvas) {
 async function jacket(pulse) {
   const image = new Image();
   image.src = pulse ? 'pulse.png' : 'arthas.png';
-  await image.decode();
+  const mark = new Image();
+  mark.src = 'mark.svg';
+  await Promise.all([image.decode(), mark.decode(), document.fonts.load('700 26px Unbounded')]);
   const canvas = document.createElement('canvas');
   canvas.width = 768;
   canvas.height = 1080;
@@ -48,9 +50,10 @@ async function jacket(pulse) {
   ctx.fillRect(0,0,768,1080);
   ctx.fillStyle = '#090914';
   ctx.fillRect(0,0,768,75);
-  ctx.fillStyle = '#c2fb21';
-  ctx.font = 'italic 900 29px Arial';
-  ctx.fillText('OUTFRAME', 30, 50);
+  ctx.drawImage(mark, 24, 13, 48, 48);
+  ctx.fillStyle = '#fff';
+  ctx.font = '700 26px Unbounded';
+  ctx.fillText('OUTFRAME', 82, 47);
   ctx.fillStyle = '#fff';
   ctx.font = 'bold 24px Arial';
   ctx.fillText('PC   /   WINDOWS', 538, 49);
@@ -252,6 +255,7 @@ export async function mount(slot) {
   scene.add(key,edge);
   const update = box ? await gameCase(group,pulse) : pulse ? pulseCore(group) : astrolabe(group);
   const hit = slot.parentElement;
+  const start = performance.now();
   let tx=0, ty=0, x=0, y=0, visible=false, frame, last=0;
   function draw(ms) {
     const still = motion.matches;
@@ -260,7 +264,12 @@ export async function mount(slot) {
     last = ms;
     x += (tx-x)*.09;
     y += (ty-y)*.09;
+    group.rotation.y = 0;
     update(still ? 0 : ms/1000,still ? 0 : x,still ? 0 : y);
+    // Ease the actual model into its resting pose before pointer control takes over.
+    const arrival = still ? 0 : Math.pow(1 - Math.min(1, (ms-start)/1050), 3);
+    group.rotation.y += arrival * (pulse ? -1 : 1) * (box ? .55 : 2.4);
+    group.scale.setScalar(1 - arrival * .32);
     renderer.render(scene,camera);
   }
   function refresh() {

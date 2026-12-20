@@ -4,3 +4,4 @@ site/*.mp4
 site/*.webm
 site/*.html
 __pycache__/
+/dist/

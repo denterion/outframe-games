@@ -28,6 +28,13 @@ for game in games:
             url = asset["browser_download_url"]
             if kind != "video" and "release" not in game:
                 game["release"] = release["html_url"]
+                version = re.fullmatch(re.escape(game["slug"]) + r"-v(\d+(?:\.\d+){1,3})",
+                                       release["tag_name"])
+                if version:
+                    game["version"] = version[1]
+                    notes = (release.get("body") or "").strip()
+                    if notes and not notes.startswith("!["):
+                        game["changes"] = notes
             if kind == "video":
                 filename = f"{key}.{ext}"
                 with urllib.request.urlopen(url, timeout=120) as src, (site / filename).open("wb") as out:
@@ -39,4 +46,7 @@ for game in games:
     if not files.keys() & {"exe", "zip"}:
         raise ValueError(f"No EXE or ZIP for {key}")
 (site / "catalog.json").write_text(json.dumps(games, ensure_ascii=False), encoding="utf-8")
-render(site, games)
+launcher = next((asset for r in releases if re.fullmatch(r"launcher-v\d+\.\d+\.\d+", r["tag_name"])
+                 for asset in r["assets"] if asset["name"] == "OUTFRAME.exe"
+                 and asset["state"] == "uploaded" and asset["size"] > 0), None)
+render(site, games, launcher)
