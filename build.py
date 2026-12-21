@@ -25,6 +25,9 @@ for game in games:
             kind = "video" if ext in ("mp4", "webm") else ext
             if kind in files:
                 continue
+            # Keep EXE and ZIP on one version. A trailer can have its own release.
+            if kind != "video" and "release" in game and game["release"] != release["html_url"]:
+                continue
             url = asset["browser_download_url"]
             if kind != "video" and "release" not in game:
                 game["release"] = release["html_url"]

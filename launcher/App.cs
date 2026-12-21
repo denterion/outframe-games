@@ -6,12 +6,13 @@ using System.Net;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
 [assembly: System.Reflection.AssemblyProduct("OUTFRAME Launcher")]
 
 partial class Launcher : Window {
@@ -166,7 +167,17 @@ partial class Launcher : Window {
         scroll.Content = body;
         content.Children.Add(scroll);
         root.Children.Add(content);
-        Content = root;
+        var layers = new Grid();
+        layers.Children.Add(root);
+        layers.Children.Add(viewer);
+        Content = layers;
+        PreviewKeyDown += (s,e) => {
+            if (!viewer.IsVisible) return;
+            if (e.Key == Key.Escape) CloseGallery();
+            else if (e.Key == Key.Left || e.Key == Key.Right) MoveShot(e.Key == Key.Left ? -1 : 1);
+            else return;
+            e.Handled = true;
+        };
         Loaded += async delegate {
             Draw();
             Reveal(body,26);
@@ -398,6 +409,58 @@ partial class Launcher : Window {
         if (selected == null) Actions(section,g);
     }
 
+    readonly DockPanel viewer = new DockPanel { Background = Paint("#F8090914"), Visibility = Visibility.Collapsed };
+    readonly Image fullShot = new Image { Stretch = Stretch.Uniform, Margin = new Thickness(18,0,18,8) };
+    readonly TextBlock caption = Label("",15);
+    int currentShot, sourceShot;
+    Panel thumbnails;
+
+    void MoveShot(int step) {
+        var shots = selected.screenshots;
+        currentShot = (currentShot + step + shots.Length) % shots.Length;
+        var shot = shots[currentShot];
+        fullShot.Source = Art(shot[0]).Source;
+        System.Windows.Automation.AutomationProperties.SetName(fullShot,shot[1]);
+        caption.Text = (currentShot + 1) + " / " + shots.Length + "     " + shot[1];
+    }
+
+    void CloseGallery() {
+        viewer.Visibility = Visibility.Collapsed;
+        fullShot.Source = null;
+        ((Grid)Content).Children[0].IsEnabled = true;
+        thumbnails.Children[sourceShot].Focus();
+    }
+
+    void ShowShot(int index) {
+        if (viewer.Children.Count == 0) {
+            var top = new DockPanel { Margin = new Thickness(18,10,12,8) };
+            var close = IconButton("\uE8BB","Закрыть (Esc)",CloseGallery);
+            DockPanel.SetDock(close,Dock.Right);
+            top.Children.Add(close);
+            top.Children.Add(Label("Кадры из игры",19,"White",true));
+            DockPanel.SetDock(top,Dock.Top);
+            viewer.Children.Add(top);
+            var bottom = new DockPanel { Margin = new Thickness(18,0,12,14) };
+            var next = IconButton("\uE76C","Следующий кадр",() => MoveShot(1));
+            DockPanel.SetDock(next,Dock.Right);
+            bottom.Children.Add(next);
+            bottom.Children.Add(IconButton("\uE76B","Предыдущий кадр",() => MoveShot(-1)));
+            caption.HorizontalAlignment = HorizontalAlignment.Center;
+            caption.VerticalAlignment = VerticalAlignment.Center;
+            bottom.Children.Add(caption);
+            DockPanel.SetDock(bottom,Dock.Bottom);
+            viewer.Children.Add(bottom);
+            viewer.Children.Add(fullShot);
+            KeyboardNavigation.SetTabNavigation(viewer,KeyboardNavigationMode.Cycle);
+        }
+        sourceShot = currentShot = index;
+        MoveShot(0);
+        ((Grid)Content).Children[0].IsEnabled = false;
+        viewer.Visibility = Visibility.Visible;
+        viewer.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+        Reveal(viewer,10);
+    }
+
     void Details(Game g) {
         var back = Btn("←  " + tab,() => Open(tab));
         back.HorizontalAlignment = HorizontalAlignment.Left;
@@ -406,13 +469,10 @@ partial class Launcher : Window {
         Hero(g);
         var shots = new System.Windows.Controls.Primitives.UniformGrid {
             Rows = 1, Height = 96, Margin = new Thickness(24,0,18,8) };
+        thumbnails = shots;
         foreach (var shot in g.screenshots) {
-            var b = Btn(Art(shot[0]),() => {
-                var image = Art(shot[0]); image.Stretch = Stretch.Uniform;
-                new Window { Owner = this, Title = shot[1], Background = Paint(Ink), Content = image,
-                    Width = ActualWidth * .92, Height = ActualHeight * .92,
-                    WindowStartupLocation = WindowStartupLocation.CenterOwner }.ShowDialog();
-            });
+            var index = shots.Children.Count;
+            var b = Btn(Art(shot[0]),() => ShowShot(index));
             b.ToolTip = shot[1];
             System.Windows.Automation.AutomationProperties.SetName(b,shot[1]);
             b.Padding = new Thickness(0);

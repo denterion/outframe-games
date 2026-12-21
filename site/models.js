@@ -79,7 +79,7 @@ async function jacket(pulse) {
   ctx.shadowBlur = 0;
   ctx.font = 'bold 22px Arial';
   ctx.fillStyle = '#eee';
-  ctx.fillText(pulse ? 'Р И Т М   /   А Р К А Д А' : 'Г Л А В А   I    /    П О С Л Е Д Н И Й   С И Г Н А Л', 384, 1024);
+  ctx.fillText(pulse ? 'Р И Т М   /   А Р К А Д А' : 'Т Р И   Г Л А В Ы    /    0 . 4 . 0', 384, 1024);
   const gloss = ctx.createLinearGradient(0,0,768,0);
   gloss.addColorStop(0,'#ffffff45');
   gloss.addColorStop(.03,'#00000060');

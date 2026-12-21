@@ -79,7 +79,7 @@ public static class Catalog {
         var releases = new List<Release>();
         using (var client = new WebClient()) {
             client.Encoding = Encoding.UTF8;
-            client.Headers["User-Agent"] = "OutframeLauncher/1.0";
+            client.Headers["User-Agent"] = "OutframeLauncher/1.1";
             for (int page = 1; ; page++) {
                 var json = await client.DownloadStringTaskAsync("https://api.github.com/repos/" + Repo + "/releases?per_page=100&page=" + page);
                 var batch = new JavaScriptSerializer { MaxJsonLength = 16000000 }.Deserialize<Release[]>(json);

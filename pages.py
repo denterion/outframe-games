@@ -64,8 +64,10 @@ def game_page(g):
         changes = f'<h2>Что нового в {escape(g["version"])}</h2><p class="changes">{escape(g["changes"])}</p>'
     ext = "exe" if "exe" in g["files"] else "zip"
     primary = g["files"][ext]
+    instructions = "Запусти EXE." if ext == "exe" else "Распакуй ZIP и открой игру из папки."
     archive = ""
     if "exe" in g["files"] and "zip" in g["files"]:
+        instructions = "Запусти EXE или распакуй ZIP и открой игру из папки."
         archive = f' · <a href="{escape(g["files"]["zip"]["url"])}" download>Скачать ZIP</a>'
     paragraphs = "".join(f"<p>{text}</p>" for text in g["story"])
     controls = "".join(f"<div><dt><kbd>{keys}</kbd></dt><dd>{description}</dd></div>"
@@ -86,7 +88,7 @@ def game_page(g):
     <section><h2>Как играть</h2><p>{g['guide']}</p><dl>{controls}</dl></section>
     </div>{gallery}
     <section id="download"><div><h2>Скачать игру</h2><p>Windows x64 · {g['version']} · Бесплатно</p>
-    <p>Запусти EXE или распакуй ZIP и открой игру из папки.</p></div>
+    <p>{instructions}</p></div>
     <div>{downloads(g)}<a class="detail" href="{g['release']}">Релиз на GitHub ↗</a></div></section>
     </div>"""
 
