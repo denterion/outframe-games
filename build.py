@@ -11,6 +11,7 @@ games = json.loads((site / "games.json").read_text(encoding="utf-8"))
 pages = json.loads(Path("releases.json").read_text(encoding="utf-8-sig"))
 releases = sorted((r for page in pages for r in page if not r["draft"] and not r["prerelease"]),
                   key=lambda r: r["published_at"], reverse=True)
+builds = {}
 for game in games:
     key = game["id"]
     assert re.fullmatch(r"[a-zA-Z0-9_-]+", key)
@@ -29,6 +30,12 @@ for game in games:
             if kind != "video" and "release" in game and game["release"] != release["html_url"]:
                 continue
             url = asset["browser_download_url"]
+            if kind == "exe" and asset.get("digest"):
+                builds[key] = {
+                    "asset": {k: asset[k] for k in ("name", "size", "browser_download_url", "digest")},
+                    "date": release["published_at"], "title": release.get("name") or release["tag_name"],
+                    "notes": release.get("body") or "", "tag": release["tag_name"],
+                }
             if kind != "video" and "release" not in game:
                 game["release"] = release["html_url"]
                 version = re.fullmatch(re.escape(game["slug"]) + r"-v(\d+(?:\.\d+){1,3})",
@@ -49,7 +56,8 @@ for game in games:
     if not files.keys() & {"exe", "zip"}:
         raise ValueError(f"No EXE or ZIP for {key}")
 (site / "catalog.json").write_text(json.dumps(games, ensure_ascii=False), encoding="utf-8")
+(site / "builds.json").write_text(json.dumps(builds, ensure_ascii=False), encoding="utf-8")
 launcher = next((asset for r in releases if re.fullmatch(r"launcher-v\d+\.\d+\.\d+", r["tag_name"])
-                 for asset in r["assets"] if asset["name"] == "OUTFRAME.exe"
+                 for asset in r["assets"] if asset["name"] in ("OUTFRAME-Setup.exe", "OUTFRAME.exe")
                  and asset["state"] == "uploaded" and asset["size"] > 0), None)
 render(site, games, launcher)

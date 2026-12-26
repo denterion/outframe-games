@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OUTFRAME</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="launcher.css">
+<script type="module" src="launcher.js"></script></head>
+<body>
+<aside>
+<button class="brand" data-do="home"><img src="mark.svg" alt="">OUTFRAME</button>
+<nav aria-label="Меню"></nav>
+<h3>Быстрый доступ</h3><div id="quick"></div>
+<div class="bottom">
+<button id="transfer" hidden data-do="downloads"></button>
+<button data-do="settings" id="settings"></button>
+<small id="network" role="status">Загрузка каталога…</small>
+</div>
+</aside>
+<main>
+<header><h1>Главная</h1><label id="find"><input type="search" placeholder="Поиск игр" aria-label="Поиск по названию или жанру"></label><button data-do="refresh" title="Проверить обновления" aria-label="Проверить обновления"></button></header>
+<div id="scroll">
+<div id="hero" hidden>
+<div id="scenes"></div><div class="copy"></div>
+<div class="switch"></div>
+</div>
+<div id="page"></div>
+</div>
+</main>
+<dialog aria-label="Скриншоты"><button data-do="close" title="Закрыть" aria-label="Закрыть">×</button>
+<img id="shot" alt=""><footer><button data-do="prev" aria-label="Предыдущий кадр">←</button><span aria-live="polite"></span><button data-do="next" aria-label="Следующий кадр">→</button></footer></dialog>
+<div id="toast" role="status" hidden></div></body></html>

@@ -22,6 +22,13 @@ dialog.onclose = () => {
   content.replaceChildren();
 };
 
+const preview = document.querySelector('.screen');
+if (preview) {
+  preview.onclick = () => {
+    openMedia('Лаунчер 2.0', '<img class="shot" src="launcher.jpg" alt="Главная страница лаунчера">');
+  };
+}
+
 if (watch) {
   watch.onclick = () => {
     openMedia('Трейлер', '<video controls autoplay playsinline></video>');

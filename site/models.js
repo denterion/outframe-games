@@ -255,12 +255,23 @@ export async function mount(slot) {
   scene.add(key,edge);
   const update = box ? await gameCase(group,pulse) : pulse ? pulseCore(group) : astrolabe(group);
   const hit = slot.parentElement;
+  // The sparks are a single draw call, shared by the website and launcher.
+  const positions = [];
+  for (let i=0;i<96;i++) {
+    const angle=i*2.39996, radius=1.5+(i%17)/12;
+    positions.push(Math.cos(angle)*radius,Math.sin(angle)*radius,(i%13)*.17-1.6);
+  }
+  const field = new T.BufferGeometry();
+  field.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  const sparks = new T.Points(field,new T.PointsMaterial({color:pulse?0xb7faff:0xffdc90,size:.018,transparent:true,opacity:.8}));
+  scene.add(sparks);
   const start = performance.now();
-  let tx=0, ty=0, x=0, y=0, visible=false, frame, last=0;
+  let tx=0, ty=0, x=0, y=0, visible=false, frame, last=0, entered=-Infinity;
   function draw(ms) {
-    const still = motion.matches;
+    const still = motion.matches || document.documentElement.classList.contains('static');
+    if(document.hidden || !visible || document.querySelector('dialog[open]')) return;
     if (visible && !still) frame = requestAnimationFrame(draw);
-    if (ms-last < 32) return;
+    if (ms-last < (ms-entered<1200 ? 20 : 39)) return;
     last = ms;
     x += (tx-x)*.09;
     y += (ty-y)*.09;
@@ -269,7 +280,11 @@ export async function mount(slot) {
     // Ease the actual model into its resting pose before pointer control takes over.
     const arrival = still ? 0 : Math.pow(1 - Math.min(1, (ms-start)/1050), 3);
     group.rotation.y += arrival * (pulse ? -1 : 1) * (box ? .55 : 2.4);
-    group.scale.setScalar(1 - arrival * .32);
+    const wave=still ? 0 : Math.sin(Math.PI*Math.min(1,(ms-entered)/950));
+    group.rotation.y += wave*.26;
+    group.scale.setScalar(1 - arrival * .32 + wave*.045);
+    sparks.rotation.z=still ? 0 : ms*.00004;
+    sparks.scale.setScalar(1+wave*.15);
     renderer.render(scene,camera);
   }
   function refresh() {
@@ -277,6 +292,7 @@ export async function mount(slot) {
     last = -Infinity;
     draw(performance.now());
   }
+  hit.addEventListener('pointerenter',()=>{entered=performance.now()});
   hit.addEventListener('pointermove',event => {
     const bounds = hit.getBoundingClientRect();
     tx = (event.clientX-bounds.left)/bounds.width*2-1;
@@ -286,19 +302,22 @@ export async function mount(slot) {
   new ResizeObserver(() => {
     const {clientWidth:w,clientHeight:h} = slot;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.4,Math.sqrt(640000/(w*h))));
     renderer.setSize(w,h,false);
     camera.aspect = w/h;
     camera.position.z = box ? Math.max(8.35,5.95/camera.aspect) : Math.max(8.9,8.5/camera.aspect);
     camera.updateProjectionMatrix();
     refresh();
-    slot.classList.add('ready');
   }).observe(slot);
   new IntersectionObserver(([entry]) => {
     visible=entry.isIntersecting;
     refresh();
+    if(visible) slot.classList.add('ready');
   }).observe(slot);
   motion.addEventListener('change',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  document.addEventListener('scenechange',refresh);
+  document.addEventListener('close',refresh,true);
   canvas.addEventListener('webglcontextlost',() => {
     cancelAnimationFrame(frame);
     slot.classList.remove('ready');

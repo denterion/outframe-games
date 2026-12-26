@@ -1,0 +1,17 @@
+[package]
+name = "outframe"
+version = "2.0.0"
+edition = "2024"
+
+[dependencies]
+tao = "0.34"
+wry = { version = "0.53", default-features = false, features = ["protocol"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+rfd = { version = "0.15", default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "blocking", "json", "system-proxy"] }
+
+[profile.release]
+opt-level = 2
+strip = true

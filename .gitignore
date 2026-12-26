@@ -1,5 +1,7 @@
 releases.json
 site/catalog.json
+site/builds.json
+/launcher/target/
 site/*.mp4
 site/*.webm
 site/*.html

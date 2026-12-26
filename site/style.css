@@ -63,7 +63,13 @@ h2,.page-title{font-size:clamp(28px,2.55vw,62px);letter-spacing:-.014em;line-hei
 .intro em{display:block;font-style:normal;color:#b5a4ff}
 .intro p{max-width:28em;font-size:1.12em}
 .intro .actions{gap:2em;font-weight:bold}
-.intro .action{padding:1em 1.65em;gap:2em}
+.intro .action{padding:1em 1.65em;gap:1em}
+#launcher{display:grid;grid-template-columns:1fr 1.36fr;gap:6vw;align-items:center;padding:6vw;overflow:hidden;background:radial-gradient(ellipse at 86% 32%,#45348387,transparent 52%),#0e0e1a;border-block:1px solid #ffffff15}
+.pitch h2{margin:.5em 0;line-height:1.18}
+.screen{position:relative;display:block;box-shadow:0 4px #484562,0 30px 60px #06051499,0 0 42px #806bff24;border:1px solid #aeb1e04d;border-radius:16px;overflow:hidden}
+.screen img{width:100%;height:auto;display:block}
+.screen span{position:absolute;bottom:12px;right:12px;font-size:22px;border-radius:50%;background:var(--mint);color:var(--ink);width:40px;height:40px;display:grid;place-items:center}
+.screen:focus-visible{outline-offset:6px}
 .intro .action span{font-size:1.4em;line-height:1}
 .shelf{position:absolute;right:3.5%;width:51%;height:90%;display:flex;align-items:center;justify-content:center;transform:rotate(-5deg)}
 .shelf:before{inset:7% 0;background:radial-gradient(ellipse at 33% 49%,#8805fa65,transparent 46%),radial-gradient(ellipse at 70% 50%,#ff943944,transparent 45%)}
@@ -138,6 +144,14 @@ kbd{display:inline-block;font:inherit;font-size:.86em;font-weight:bold;color:var
 #releases h2 a:is(:hover,:focus-visible):after{outline:1px solid var(--mint)}
 #releases .detail,#releases .downloads a{position:relative}
 @media(prefers-reduced-motion:no-preference){
+ .screen{transform:perspective(1200px) rotateY(-11deg) rotateX(5deg);transition:transform .65s cubic-bezier(.15,.83,.26,1),box-shadow .45s}
+ .screen:is(:hover,:focus-visible){transform:perspective(1200px) translateY(-5px);box-shadow:0 4px #7672a0,0 16px 70px #6555ff4d}
+ .screen span{transition:rotate .4s}
+ .screen:hover span{rotate:45deg}
+ @keyframes reveal-screen{from{opacity:0;translate:8% 12%;scale:.88}}
+ @supports(animation-timeline:view()){
+   .screen{animation:reveal-screen linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ }
  html{scroll-behavior:smooth}
  @keyframes launch{from{transform:translate(20%,35%) rotate(18deg) scale(.7);opacity:0}}
  @keyframes orbit{to{transform:translateY(-50%) rotate(-10deg)}}
@@ -192,6 +206,7 @@ kbd{display:inline-block;font:inherit;font-size:.86em;font-weight:bold;color:var
  .reading{gap:4vw}
 }
 @media(max-width:800px){
+ #launcher{grid-template-columns:1fr;padding-block:3em;gap:2em}
  .studio{display:block;padding:0 0 2.5em}
  .shelf{position:relative;width:100%;right:auto;height:clamp(240px,72vw,410px);margin:1em 0}
  .case{width:49%;max-width:290px;height:99%}
@@ -238,8 +253,11 @@ kbd{display:inline-block;font:inherit;font-size:.86em;font-weight:bold;color:var
  dialog{padding:1em}
  dialog h2{font-size:1.12em}
 }
-@media(max-width:365px){
+@media(max-width:455px){
  .logo span{display:none}
+ nav{gap:0}
+}
+@media(max-width:365px){
  .downloads,.hero .actions{font-size:.78em}
  .intro .action{padding:1em;gap:1em}
 }

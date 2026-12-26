@@ -16,6 +16,7 @@ def page(site, slug, title, body, description, image="banner.jpg"):
         if slug not in MENU and key == "games":
             current = ' aria-current="true"'
         nav.append(f'<a href="{key}.html"{current}>{label}</a>')
+    nav.append('<a href="index.html#launcher">Лаунчер</a>')
     html = LAYOUT.substitute(mark=MARK, title=escape(title), body=body, nav="".join(nav),
                              description=escape(description), image=image)
     (site / f"{slug}.html").write_text(html, encoding="utf-8")
@@ -72,7 +73,7 @@ def game_page(g):
     paragraphs = "".join(f"<p>{text}</p>" for text in g["story"])
     controls = "".join(f"<div><dt><kbd>{keys}</kbd></dt><dd>{description}</dd></div>"
                        for keys, description in g["controls"])
-    shots = "".join(f'<button><img src="{src}" alt="{escape(alt)}"></button>'
+    shots = "".join(f'<button><img loading="lazy" decoding="async" src="{src}" alt="{escape(alt)}"></button>'
                     for src, alt in g.get("screenshots", []))
     gallery = f'<section id="shots"><h2>Кадры из игры</h2><div id="previews">{shots}</div></section>' if shots else ""
     return f"""<div {cover(g)}>
@@ -107,7 +108,7 @@ def render(site, games, launcher=None):
     if launcher:
         url = escape(launcher["browser_download_url"])
         link = f'<a class="action" href="{url}" download>{icon("download")}Скачать лаунчер</a>'
-    home = home.replace("$launcher", link)
+    home = home.replace("$launcher", link).replace("$size", f'{launcher["size"]/1e6:.1f} МБ' if launcher else "")
     page(site, "index", "OUTFRAME Games — независимая игровая студия", home,
          "Делаем бесплатные игры для Windows. Узнай о студии и познакомься с Pulse Shift и Arthas через миры.")
     cards = "".join(map(card, games))

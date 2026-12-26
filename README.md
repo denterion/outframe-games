@@ -44,10 +44,10 @@
 
 ### Как начать играть
 
-[Скачай лаунчер для Windows](https://denterion.github.io/outframe-games/) или выбери **EXE** и запусти игру. Если выбрал **ZIP**, сначала распакуй архив в отдельную папку. Обе игры бесплатны, регистрация и установка редактора Godot не требуются.
+[Скачай лаунчер для Windows](https://denterion.github.io/outframe-games/#launcher) или выбери **EXE** и запусти игру. Если выбрал **ZIP**, сначала распакуй архив в отдельную папку. Обе игры бесплатны, регистрация и установка редактора Godot не требуются.
 
 ### Что внутри репозитория
 
-Здесь находятся сайт студии и каталог игр. Готовые сборки и видео хранятся в [GitHub Releases](https://github.com/denterion/outframe-games/releases).
+Здесь находятся сайт студии, каталог игр и лаунчер для Windows на Rust с интерфейсом WebView2. Готовые сборки и видео хранятся в [GitHub Releases](https://github.com/denterion/outframe-games/releases).
 
 [Публикация обновлений](PUBLISHING.md) · [Лицензии Godot](site/Godot-LICENSE.txt) · [Шрифт Golos Text](site/GolosText-OFL.txt)
